@@ -1,0 +1,37 @@
+CHOQUE ECONOMICO - VERSAO PORTATIL
+
+Esta pasta foi preparada para rodar o jogo localmente em Windows sem instalar Node.js, sem npm install e sem internet.
+
+Como iniciar:
+
+1. Copie a pasta inteira para o pendrive ou para o computador.
+2. Abra a pasta Choques-Economicos-Jogo-Portable.
+3. De dois cliques em Iniciar.bat.
+4. Mantenha a janela preta aberta enquanto o jogo estiver em uso.
+
+Enderecos locais:
+
+- Jogo: http://127.0.0.1:5174/
+- Painel do Operador: http://127.0.0.1:5174/operador.html
+
+Conteudo esperado:
+
+- Iniciar.bat
+- COMPROVANTE-SEGURANCA.txt
+- LEIA-ME-PORTABLE.txt
+- Verificar-Seguranca.bat
+- server.js
+- dist/
+- runtime/node.exe
+
+Seguranca do runtime:
+
+- O node.exe incluido e assinado digitalmente pela OpenJS Foundation.
+- O Iniciar.bat verifica assinatura digital e hash SHA-256 antes de rodar.
+- Se o node.exe for alterado, substituido ou corrompido, o jogo nao inicia.
+- O arquivo COMPROVANTE-SEGURANCA.txt contem os dados para conferencia pela equipe tecnica.
+- O arquivo Verificar-Seguranca.bat permite conferir assinatura e hash sem iniciar o jogo.
+
+Observacao para a equipe tecnica:
+
+O jogo nao instala nada no Windows. O arquivo runtime/node.exe e usado apenas para iniciar um servidor HTTP local em 127.0.0.1 e servir os arquivos estaticos da pasta dist/. Se a politica da universidade bloquear a execucao de programas a partir do pendrive, copie a pasta para uma area permitida do computador ou solicite a liberacao da execucao deste arquivo.

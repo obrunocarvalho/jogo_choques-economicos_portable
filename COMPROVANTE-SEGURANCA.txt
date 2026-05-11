@@ -1,0 +1,38 @@
+CHOQUE ECONOMICO - COMPROVANTE DE SEGURANCA DO RUNTIME PORTATIL
+
+Arquivo verificado:
+
+runtime/node.exe
+
+Origem:
+
+Node.js oficial, assinado digitalmente pela OpenJS Foundation.
+
+Assinatura digital verificada nesta maquina:
+
+Status: Valid
+StatusMessage: Assinatura verificada.
+SignerCertificate Subject: CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US
+SignerCertificate Issuer: CN=Microsoft ID Verified CS AOC CA 02, O=Microsoft Corporation, C=US
+SignerCertificate Thumbprint: C293811538EEFF337F0AD4F2DCB7E7B388CDA38B
+
+Hash SHA-256 esperado:
+
+58E74BF02FC5BBACC41DCB8BEF089961CD5BDDD37830B87784E4FC624D145D1F
+
+Como verificar manualmente no PowerShell:
+
+Get-AuthenticodeSignature ".\runtime\node.exe"
+Get-FileHash ".\runtime\node.exe" -Algorithm SHA256
+
+Medidas aplicadas neste pacote:
+
+- O arquivo node.exe nao foi modificado nem recompilado, para preservar a assinatura digital original.
+- O Iniciar.bat verifica a assinatura Authenticode antes de iniciar o jogo.
+- O Iniciar.bat verifica se o assinante contem "OpenJS Foundation".
+- O Iniciar.bat verifica o SHA-256 exato do runtime incluido no pacote.
+- Se qualquer uma dessas verificacoes falhar, o jogo nao inicia.
+
+Limite importante:
+
+Nenhum pacote portatil consegue garantir que todas as politicas de antivirus, SmartScreen, AppLocker, WDAC ou bloqueio de execucao por pendrive vao liberar o arquivo automaticamente. Em maquinas institucionais, a equipe tecnica pode precisar liberar a execucao de runtime/node.exe ou copiar a pasta para uma area permitida.
